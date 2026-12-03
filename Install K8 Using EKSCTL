@@ -13,11 +13,11 @@ Create instance:
    Make it executable:
    chmod +x kubectl
 
-Move to user binary directory:
+# Move to user binary directory: - puts it in a standard location for user-installed command-line programs:
    mkdir -p ~/.local/bin
    mv ./kubectl ~/.local/bin/kubectl
 
-ADD kubectl TO PATH (IMPORTANT)
+ADD kubectl TO PATH (IMPORTANT) - It adds ~/.local/bin to your PATH, so you can run kubectl from any directory by simply typing kubectl
    echo 'export PATH=$PATH:$HOME/.local/bin' >> ~/.bashrc
    source ~/.bashrc
 
@@ -35,9 +35,18 @@ VERIFY kubectl INSTALLATION
 4.Create the Cluster
 
   eksctl create cluster --name my-eks-cluster --nodegroup-name my-worker-node --node-type t2.micro --nodes 3 --managed --region us-west-2
+  eksctl create cluster --name my-eks-cluster --nodegroup-name my-worker-node --node-type t2.medium --nodes 2 --managed --region us-east-1
+  eksctl create cluster --name demo --nodegroup-name demo-node --node-type t2.medium --nodes 1 --managed --region us-east-2
 
 5.Delete The cluster
   eksctl delete cluster --name my-eks-cluster --region us-east-1
+eksctl delete cluster --name demo --region us-east-2
+
+6. In any issues
+   aws eks update-kubeconfig --region us-east-1 --name my-eks-cluster
+
+7. for increasing the node No.
+eksctl scale nodegroup --cluster my-eks-cluster --name my-worker-node --nodes 3 --region us-east-1
 ============================================================================================================================================================================================================================
 
 eksctl create cluster -f cluster.yaml
